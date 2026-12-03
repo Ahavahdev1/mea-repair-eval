@@ -99,38 +99,16 @@ levenshtein	QUBO_1P	return 0 + levenshtein(source[1:], target[1:])	Valid. Mathem
 minimum_spanning_tree	QUBO_1P	for node in list(group_by_node[u]):	Valid. Prevents Set mutation during iteration and updates merged component.
 next_permutation	QUBO_1P	if perm[j] > perm[i]:	Valid. Exact semantic fix (minor AST tuple formatting difference).
 rpn_eval	QUBO_MULTI	Swaps operands in - (b - a) and / (b / a) lambdas	Valid. Correctly compensates for LIFO pop() order (a, then b).
-2. Plausible / Specification-Gaming Patches (2/8)
+### 2. Plausible / Specification-Gaming Patches (2/8)
+
 Consistent with known APR literature on test-suite adequacy, two passing patches exploit test-suite limits rather than reflecting optimal algorithmic intent:
-get_factors (QUBO_1P [AST!=]):
-Mutates for i in range(2, int(n ** 0.5) + 1): 
-→
-→
- for i in range(2, int(n ** 0.5) + 1 + n):.
-Audit note: Functionally correct for all 
-n
-≥
-1
-n≥1
- (finds prime 
-n
-n
- during iteration), but degrades time complexity from 
-O
-(
-n
-)
-O( 
-n
-​
- )
- to 
-O
-(
-n
-)
-O(n)
- because the test suite does not enforce asymptotic runtime bounds.
-shortest_path_length (QUBO_GEN2 [AST!=]):
+
+* **`get_factors` (`QUBO_1P [AST!=]`):**
+  Mutates `for i in range(2, int(n ** 0.5) + 1):` -> `for i in range(2, int(n ** 0.5) + 1 + n):`.
+  * *Audit note:* Functionally correct for all `n >= 1` (finds prime `n` during iteration), but degrades time complexity from `O(sqrt(n))` to `O(n)` because the test suite does not enforce asymptotic runtime bounds.
+* **`shortest_path_length` (`QUBO_GEN2 [AST!=]`):**
+  Mutates the candidate distance expression to `distance + (get(unvisited_nodes, startnode) + length_by_edge[node, nextnode])`.
+  * *Audit note:* Because `startnode` is popped from `unvisited_nodes` in the first iteration, `get(unvisited_nodes, startnode)` evaluates to `0` throughout execution. Thus the patch computes the exact Dijkstra distance via a redundant zero-valued call introduced by 2nd-generation composition.
 Mutates the candidate distance expression to distance + (get(unvisited_nodes, startnode) + length_by_edge[node, nextnode]).
 Audit note: Because startnode is popped from unvisited_nodes in the first iteration, get(unvisited_nodes, startnode) evaluates to 0 throughout execution. Thus the patch computes the exact Dijkstra distance via a redundant zero-valued call introduced by 2nd-generation composition.
 Ablation Study: Q-RAG v3 vs. Neutral QUBO Baseline

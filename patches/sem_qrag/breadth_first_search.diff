@@ -1,0 +1,40 @@
+--- buggy/breadth_first_search.py
++++ patch/breadth_first_search.py
+@@ -1,34 +1,16 @@
+-
+ from collections import deque as Queue
+ 
+ def breadth_first_search(startnode, goalnode):
+     queue = Queue()
+     queue.append(startnode)
+-
+     nodesseen = set()
+     nodesseen.add(startnode)
+-
+-    while True:
++    while queue:
+         node = queue.popleft()
+-
+         if node is goalnode:
+             return True
+         else:
+-            queue.extend(node for node in node.successors if node not in nodesseen)
++            queue.extend((node for node in node.successors if node not in nodesseen))
+             nodesseen.update(node.successors)
+-
+     return False
+-
+-
+-
+-"""
+-Breadth-First Search
+-
+-
+-Input:
+-    startnode: A digraph node
+-    goalnode: A digraph node
+-
+-Output:
+-    Whether goalnode is reachable from startnode
+-"""
++'\nBreadth-First Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode\n'

@@ -8,13 +8,16 @@ Public scientific evaluation, generated patches, and ablation artifacts for the 
 
 MEA (v15.0 Clean) is a 100% Zero-LLM, local-first neuro-symbolic Automated Program Repair (APR) engine combining:
 
-- **Traceback-Driven AST Guards** for runtime crash isolation;
-- **Six Generic AST Mutation Families** (constructed without QuixBugs-specific symptom whitelists);
-- **QUBO Combinatorial Optimization** (single-point, simultaneous multi-point, and 2nd-generation beam composition);
-- **Episodic Quantum-Fractal Retrieval (Q-RAG v3)** trained strictly on disjoint external corpora;
-- **Deterministic Subprocess Verification** (`pytest`, `4.0s` timeout per candidate).
+1. **Traceback-Driven AST Guards** for runtime crash isolation;
+2. **Six Generic AST Mutation Families** (constructed without QuixBugs-specific symptom whitelists);
+3. **QUBO Combinatorial Optimization** (single-point, simultaneous multi-point, and 2nd-generation beam composition);
+4. **Episodic Quantum-Inspired Retrieval (`Q-RAG v3`)** trained strictly on disjoint external corpora;
+5. **Deterministic Subprocess Verification** (`pytest`, 4.0s timeout per candidate).
 
-## Headline Results (QuixBugs — 40 Python Programs)
+**Execution Environment:** Runs **100% locally on a standard laptop CPU (AMD Ryzen 7 5700U @ 1.80 GHz, 24 GB RAM, integrated graphics)** using quantum-inspired QUBO simulated annealing and classical vector/fractal indexing—no dedicated GPU, no QPU, and no cloud LLM APIs required.
+
+### Headline Results (QuixBugs — 40 Python Programs)
+
 
 | Metric | With Q-RAG v3 | Without Q-RAG (Baseline) | Notes |
 | :--- | :---: | :---: | :--- |
